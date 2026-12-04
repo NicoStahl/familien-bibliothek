@@ -1,63 +1,28 @@
 import type { NavIconName } from "@/lib/nav";
 
-// Inline-SVG im Tabler-Outline-Stil: 24er Raster, Strichstärke 2, runde Enden,
-// stroke="currentColor". Keine Icon-Bibliothek — für eine Handvoll Symbole lohnt keine
-// Abhängigkeit. Dieselbe Festlegung wie bei Kochkiste ("SVG-only" steht auch im Plan).
-
-const PATHS: Record<NavIconName, React.ReactNode> = {
-  // Zwei Bücher nebeneinander, eines leicht geneigt — das Regal.
-  katalog: (
-    <>
-      <path d="M4 5a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1z" />
-      <path d="M10 5a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1z" />
-      <path d="M17.5 4.5l2.5 .7l-3.2 13.5l-2.5 -.7z" />
-    </>
-  ),
-  // Gestapelte Ebenen: mehrere Bände, die zusammengehören.
-  serien: (
-    <>
-      <path d="M12 3l8 4.5l-8 4.5l-8 -4.5z" />
-      <path d="M4 12l8 4.5l8 -4.5" />
-      <path d="M4 16.5l8 4.5l8 -4.5" />
-    </>
-  ),
-  hinzufuegen: (
-    <>
-      <path d="M12 5v14" />
-      <path d="M5 12h14" />
-    </>
-  ),
-  // Hand, die etwas weggibt.
-  ausgeliehen: (
-    <>
-      <path d="M4 13h3l3 3h4a2 2 0 0 1 0 4h-5l-3 -2h-2" />
-      <path d="M9 9a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
-      <path d="M20 11v-5" />
-      <path d="M17.5 8.5l2.5 2.5l2.5 -2.5" />
-    </>
-  ),
-  mehr: (
-    <>
-      <circle cx="5" cy="12" r="1" />
-      <circle cx="12" cy="12" r="1" />
-      <circle cx="19" cy="12" r="1" />
-    </>
-  ),
-};
+// Die Bild-Icons der Tab-Leiste, seit v0.13 (04.12.2026). Vorher waren es Strich-Icons als
+// Inline-SVG; Nico hat sie gegen das Icon-Set „Bücherfuchs" getauscht (extern erstellt, Original
+// unter Bilder\KI-Bilder\Icon-Set Bücherfuchs.png). Ausgewählt in einer Vorschau mit drei Varianten
+// — gewonnen hat „dezent": 30 px, inaktive Reiter blasser, der aktive auf einer hellen Fläche
+// (Darstellung in TabBar.tsx).
+//
+// Zuordnung, mit Nico abgestimmt: Katalog = Fuchs mit Lupe (Suchen und Filtern), Serien =
+// Bücherstapel, Hinzufügen = Fuchs, der ein Buch umarmt, Verliehen = Einwurf-Box,
+// Mehr = Fuchskopf (wirkt wie ein Profilbild, dort stehen Anmeldung und „Über die App").
+//
+// Die Dateien sind 96 px groß: genug für 30 px bei dreifacher Pixeldichte, klein genug (4–7 KB),
+// dass sich der Bildoptimierer von Next nicht lohnt. Deshalb ein schlichtes <img>.
 
 export function NavIcon({ name, className }: { name: NavIconName; className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className ?? "h-6 w-6"}
-    >
-      {PATHS[name]}
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/nav/${name}.webp`}
+      alt=""
+      width={30}
+      height={30}
+      draggable={false}
+      className={className ?? "h-[30px] w-[30px]"}
+    />
   );
 }

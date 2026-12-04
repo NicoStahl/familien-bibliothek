@@ -92,7 +92,7 @@ body {
 
 /* Inhalt muss über der Leiste enden, sonst verdeckt sie die letzte Zeile. */
 .hat-tabbar {
-  padding-bottom: calc(63px + env(safe-area-inset-bottom));
+  padding-bottom: calc(66px + env(safe-area-inset-bottom)); /* Höhe der Leiste in TabBar.tsx */
 }
 
 /* Aufklapp-Elemente ohne das Standard-Dreieck. `list-style: none` (Tailwinds list-none) genügt
